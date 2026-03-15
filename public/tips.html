@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily health tips about posture, brightness, breaks, and digital hygiene for students.">
+  <title>Health Tips | Digital Wellbeing</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon">🌿</div>
+        Digital Wellbeing
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tracker">Tracker</a></li>
+        <li><a href="/reminders">Reminders</a></li>
+        <li><a href="/exercises">Exercises</a></li>
+        <li><a href="/tips" class="active">Tips</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth" id="navAuth"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-container" style="max-width:1000px;">
+      <h1 class="fade-in">💡 Daily Health Tips</h1>
+      <p class="fade-in fade-in-delay-1">Practical tips about posture, brightness, breaks, and healthy digital habits for students.</p>
+
+      <!-- Featured Tip of the Day -->
+      <div class="tips-carousel fade-in fade-in-delay-2" id="featuredTip" style="margin-top:32px;">
+        <p style="text-transform:uppercase; letter-spacing:2px; font-size:0.75rem; opacity:0.8; margin-bottom:8px;">✨ Tip of the Day</p>
+        <div class="tip-emoji" id="tipEmoji">🖥️</div>
+        <h3 id="tipTitle" style="font-size:1.4rem;">Loading tip...</h3>
+        <p id="tipText" style="font-size:1.05rem;">Loading your daily health tip...</p>
+      </div>
+
+      <!-- All Tips Grid -->
+      <div class="tips-grid">
+        <div class="tip-card fade-in">
+          <div class="tip-icon">🪑</div>
+          <h3>Perfect Posture</h3>
+          <p>Keep your back straight, feet flat on the floor, and screen at eye level. Your ears should be aligned over your shoulders. Consider using a chair with good lumbar support.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-1">
+          <div class="tip-icon">🔆</div>
+          <h3>Screen Brightness</h3>
+          <p>Match your screen brightness to the ambient light in the room. Use auto-brightness features and enable blue light filter after sunset to protect your circadian rhythm.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-2">
+          <div class="tip-icon">⏸️</div>
+          <h3>Take Regular Breaks</h3>
+          <p>Use the Pomodoro technique: 25 minutes of focused work followed by a 5-minute break. After 4 sessions, take a longer 15-20 minute break to reset.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-3">
+          <div class="tip-icon">📱</div>
+          <h3>Phone Distance</h3>
+          <p>Hold your phone at least 12-16 inches away from your face. Looking down at a phone strains your neck — hold it up at eye level instead.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-4">
+          <div class="tip-icon">🎧</div>
+          <h3>Protect Your Hearing</h3>
+          <p>Follow the 60/60 rule: listen at no more than 60% volume for no more than 60 minutes at a time. Give your ears a break between listening sessions.</p>
+        </div>
+
+        <div class="tip-card fade-in">
+          <div class="tip-icon">🍎</div>
+          <h3>Healthy Snacking</h3>
+          <p>Choose brain-boosting snacks while studying: nuts, fruits, yogurt, and dark chocolate. Avoid sugary drinks and processed snacks that cause energy crashes.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-1">
+          <div class="tip-icon">🚶</div>
+          <h3>Walk & Move</h3>
+          <p>Aim for at least 30 minutes of physical activity daily. Even short walks between classes or study sessions improve blood flow and brain function.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-2">
+          <div class="tip-icon">📵</div>
+          <h3>Digital Detox</h3>
+          <p>Schedule at least 1 hour per day completely screen-free. Use this time for hobbies, exercise, socializing face-to-face, or spending time outdoors.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-3">
+          <div class="tip-icon">🔕</div>
+          <h3>Notification Hygiene</h3>
+          <p>Disable non-essential notifications. Constant pings increase anxiety and break focus. Batch-check social media at set times instead of reacting to every alert.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-4">
+          <div class="tip-icon">🌿</div>
+          <h3>Green Around You</h3>
+          <p>Place a plant near your workspace. Looking at greenery relaxes your eye muscles and improves mood. Even a small desk plant makes a difference!</p>
+        </div>
+
+        <div class="tip-card fade-in">
+          <div class="tip-icon">🧠</div>
+          <h3>Mindful Scrolling</h3>
+          <p>Before picking up your phone, ask yourself: "Do I need this right now?" Set a timer when browsing social media to avoid doom-scrolling for hours.</p>
+        </div>
+
+        <div class="tip-card fade-in fade-in-delay-1">
+          <div class="tip-icon">🌤️</div>
+          <h3>Natural Light</h3>
+          <p>Study near a window when possible. Natural light reduces eye strain, improves mood, and helps maintain your body's natural sleep-wake cycle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Tip of the Day - rotates daily
+    const dailyTips = [
+      { emoji: '🖥️', title: 'Monitor Position', text: 'Your monitor should be at arm\'s length away and the top of the screen should be at or slightly below eye level. This prevents neck strain and eye fatigue.' },
+      { emoji: '👣', title: 'Foot Position', text: 'Keep your feet flat on the floor or on a footrest. Dangling feet can cause back pain and poor circulation during long study sessions.' },
+      { emoji: '🌙', title: 'Evening Routine', text: 'Create a relaxing screen-free bedtime routine. Dim lights, read a physical book, or practice deep breathing to help your brain wind down.' },
+      { emoji: '💧', title: 'Hydration Check', text: 'If you feel tired or have a headache while studying, drink some water first! Mild dehydration is a common overlooked cause of fatigue and poor concentration.' },
+      { emoji: '🏃', title: 'Movement Breaks', text: 'Set a timer to stand and move every 45 minutes. Walk to get water, stretch, or do a quick set of jumping jacks to boost blood flow to your brain.' },
+      { emoji: '🔋', title: 'Energy Management', text: 'Do your hardest work when your energy is highest (usually in the morning). Save easier tasks for when you naturally feel tired rather than pushing through with more caffeine.' },
+      { emoji: '📝', title: 'Handwriting Benefits', text: 'Take notes by hand occasionally instead of typing. Research shows handwriting improves memory retention and gives your eyes a screen break.' },
+    ];
+
+    const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % dailyTips.length;
+    const todayTip = dailyTips[dayIndex];
+    document.getElementById('tipEmoji').textContent = todayTip.emoji;
+    document.getElementById('tipTitle').textContent = todayTip.title;
+    document.getElementById('tipText').textContent = todayTip.text;
+  </script>
+</body>
+</html>

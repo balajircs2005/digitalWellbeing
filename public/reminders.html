@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eye care, water, and sleep reminders to protect your health during screen time.">
+  <title>Health Reminders | Digital Wellbeing</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon">🌿</div>
+        Digital Wellbeing
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tracker">Tracker</a></li>
+        <li><a href="/reminders" class="active">Reminders</a></li>
+        <li><a href="/exercises">Exercises</a></li>
+        <li><a href="/tips">Tips</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth" id="navAuth"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-container" style="max-width:1000px;">
+      <h1 class="fade-in">🔔 Health Reminders</h1>
+      <p class="fade-in fade-in-delay-1">Stay healthy with these essential reminders while using your devices.</p>
+
+      <!-- Eye Care Section -->
+      <div class="reminder-card fade-in fade-in-delay-2" style="margin-top:32px; text-align:left;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+          <div class="reminder-icon" style="margin:0;">👁️</div>
+          <div>
+            <h3 style="margin:0;">Eye Care Reminder</h3>
+            <p style="margin:0; color:var(--gray-500); font-size:0.88rem;">Protect your eyes from digital strain</p>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <p style="font-size:1.1rem; font-weight:700; color:var(--primary-700); margin-bottom:16px;">The 20-20-20 Rule</p>
+          <div class="rule-numbers">
+            <div class="rule-num">20</div>
+            <div class="rule-num">20</div>
+            <div class="rule-num">20</div>
+          </div>
+          <p style="margin-top:12px;">Every <strong>20 minutes</strong>, look at something <strong>20 feet away</strong> for <strong>20 seconds</strong></p>
+        </div>
+
+        <div class="timer-container" style="text-align:center;">
+          <p style="font-weight:600; color:var(--gray-700);">⏱️ Eye Break Timer</p>
+          <div class="timer-display" id="eyeTimer">20:00</div>
+          <div class="timer-btns">
+            <button class="btn btn-primary" id="eyeStartBtn" onclick="startEyeTimer()">▶ Start</button>
+            <button class="btn btn-secondary" onclick="resetEyeTimer()">↺ Reset</button>
+          </div>
+          <p style="font-size:0.85rem; color:var(--gray-500); margin-top:12px;" id="eyeTimerMsg">Timer will remind you every 20 minutes</p>
+        </div>
+
+        <div style="margin-top:24px;">
+          <h4 style="margin-bottom:12px;">More Eye Care Tips:</h4>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">✅</span> Blink frequently — screens reduce blink rate by 60%
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">✅</span> Position your screen 20-26 inches from your eyes
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">✅</span> Use blue light filter glasses or software
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">✅</span> Keep your screen slightly below eye level
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Water Reminder Section -->
+      <div class="reminder-card fade-in" style="margin-top:24px; text-align:left;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+          <div class="reminder-icon" style="margin:0;">💧</div>
+          <div>
+            <h3 style="margin:0;">Water Reminder</h3>
+            <p style="margin:0; color:var(--gray-500); font-size:0.88rem;">Stay hydrated during screen time</p>
+          </div>
+        </div>
+
+        <p style="color:var(--gray-600); margin-bottom:20px;">Dehydration reduces concentration and causes headaches. Track your water intake and aim for 8 glasses per day!</p>
+
+        <p style="font-weight:600; text-align:center; margin-bottom:12px;">🥤 Today's Water Intake</p>
+        <div class="water-tracker" id="waterTracker"></div>
+        <p class="water-count" style="text-align:center;" id="waterCount">0 / 8 glasses</p>
+
+        <div style="margin-top:20px;">
+          <h4 style="margin-bottom:12px;">Hydration Tips:</h4>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">💡</span> Keep a water bottle at your desk while studying
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">💡</span> Drink a glass of water every hour during screen use
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">💡</span> Avoid excess caffeine — it dehydrates you faster
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">💡</span> Set phone alarms as water reminders
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sleep Reminder Section -->
+      <div class="reminder-card fade-in" style="margin-top:24px; text-align:left;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+          <div class="reminder-icon" style="margin:0;">😴</div>
+          <div>
+            <h3 style="margin:0;">Sleep Reminder</h3>
+            <p style="margin:0; color:var(--gray-500); font-size:0.88rem;">Better sleep for better performance</p>
+          </div>
+        </div>
+
+        <p style="color:var(--gray-600); margin-bottom:20px;">Blue light from screens suppresses melatonin production, making it harder to fall asleep. Reduce screen time at night for better rest!</p>
+
+        <div class="sleep-schedule">
+          <div class="sleep-time-card">
+            <div class="sleep-emoji">🌙</div>
+            <h4>Recommended Bedtime</h4>
+            <div class="time">10:00 PM</div>
+          </div>
+          <div class="sleep-time-card">
+            <div class="sleep-emoji">☀️</div>
+            <h4>Recommended Wake Up</h4>
+            <div class="time">6:30 AM</div>
+          </div>
+        </div>
+
+        <div class="rule-box" style="background: linear-gradient(135deg, var(--accent-50), var(--warm-50));">
+          <p style="font-size:1rem; font-weight:700; color:var(--accent-700); margin-bottom:8px;">📵 No Screen Zone</p>
+          <p>Put away all screens at least <strong>30 minutes</strong> before bedtime. Read a book, journal, or practice breathing exercises instead.</p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h4 style="margin-bottom:12px;">Sleep Hygiene Tips:</h4>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">🌟</span> Students need 8-10 hours of quality sleep
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">🌟</span> Keep a consistent sleep and wake schedule
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">🌟</span> Enable night mode / dark mode after 8 PM
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">🌟</span> Avoid gaming or social media right before bed
+            </li>
+            <li style="padding:8px 0; padding-left:24px; position:relative; color:var(--gray-600); font-size:0.92rem;">
+              <span style="position:absolute;left:0;">🌟</span> Keep your bedroom dark and cool for better rest
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // ── Eye Timer ──
+    let eyeInterval = null;
+    let eyeSeconds = 20 * 60;
+
+    function updateEyeDisplay() {
+      const min = Math.floor(eyeSeconds / 60).toString().padStart(2, '0');
+      const sec = (eyeSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('eyeTimer').textContent = `${min}:${sec}`;
+    }
+
+    function startEyeTimer() {
+      if (eyeInterval) return;
+      const btn = document.getElementById('eyeStartBtn');
+      btn.textContent = '⏸ Running';
+      btn.disabled = true;
+      document.getElementById('eyeTimerMsg').textContent = 'Timer running... focus on your work!';
+
+      eyeInterval = setInterval(() => {
+        eyeSeconds--;
+        updateEyeDisplay();
+        if (eyeSeconds <= 0) {
+          clearInterval(eyeInterval);
+          eyeInterval = null;
+          showToast('👁️ Time for an eye break! Look 20 feet away for 20 seconds.', 'info');
+          document.getElementById('eyeTimerMsg').textContent = '🎉 Time to rest your eyes! Look away for 20 seconds.';
+          btn.textContent = '▶ Start';
+          btn.disabled = false;
+          eyeSeconds = 20 * 60;
+          updateEyeDisplay();
+
+          // Try notification
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('👁️ Eye Break!', { body: 'Look at something 20 feet away for 20 seconds.' });
+          }
+        }
+      }, 1000);
+    }
+
+    function resetEyeTimer() {
+      clearInterval(eyeInterval);
+      eyeInterval = null;
+      eyeSeconds = 20 * 60;
+      updateEyeDisplay();
+      document.getElementById('eyeStartBtn').textContent = '▶ Start';
+      document.getElementById('eyeStartBtn').disabled = false;
+      document.getElementById('eyeTimerMsg').textContent = 'Timer will remind you every 20 minutes';
+    }
+
+    // Ask for notification permission
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+
+    // ── Water Tracker ──
+    let waterGlasses = parseInt(localStorage.getItem('dw_water_' + new Date().toISOString().split('T')[0])) || 0;
+
+    function renderWaterTracker() {
+      const container = document.getElementById('waterTracker');
+      container.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const glass = document.createElement('div');
+        glass.className = 'water-glass' + (i < waterGlasses ? ' filled' : '');
+        glass.onclick = () => {
+          waterGlasses = i + 1;
+          localStorage.setItem('dw_water_' + new Date().toISOString().split('T')[0], waterGlasses);
+          renderWaterTracker();
+          if (waterGlasses === 8) {
+            showToast('🎉 Great job! You hit your hydration goal!', 'success');
+          }
+        };
+        container.appendChild(glass);
+      }
+      document.getElementById('waterCount').textContent = `${waterGlasses} / 8 glasses`;
+    }
+
+    renderWaterTracker();
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your daily screen time across apps and activities. Log social media, study, YouTube, and gaming time.">
+  <title>Screen Time Tracker | Digital Wellbeing</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon">🌿</div>
+        Digital Wellbeing
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tracker" class="active">Tracker</a></li>
+        <li><a href="/reminders">Reminders</a></li>
+        <li><a href="/exercises">Exercises</a></li>
+        <li><a href="/tips">Tips</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth" id="navAuth"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-container">
+      <h1 class="fade-in">📱 Screen Time Tracker</h1>
+      <p class="fade-in fade-in-delay-1">Log your daily screen time for different activities. Understanding your habits is the first step to better digital health.</p>
+
+      <div class="tracker-form fade-in fade-in-delay-2">
+        <h3>📅 Today's Screen Time — <span id="todayDate"></span></h3>
+
+        <div class="time-inputs">
+          <div class="time-input-group">
+            <label><span class="emoji">📱</span> Social Media</label>
+            <input type="number" id="socialMedia" placeholder="Minutes" min="0" max="1440" value="0">
+          </div>
+          <div class="time-input-group">
+            <label><span class="emoji">📚</span> Study Apps</label>
+            <input type="number" id="studyApps" placeholder="Minutes" min="0" max="1440" value="0">
+          </div>
+          <div class="time-input-group">
+            <label><span class="emoji">▶️</span> YouTube / Videos</label>
+            <input type="number" id="youtube" placeholder="Minutes" min="0" max="1440" value="0">
+          </div>
+          <div class="time-input-group">
+            <label><span class="emoji">🎮</span> Gaming</label>
+            <input type="number" id="gaming" placeholder="Minutes" min="0" max="1440" value="0">
+          </div>
+          <div class="time-input-group">
+            <label><span class="emoji">💻</span> Other</label>
+            <input type="number" id="other" placeholder="Minutes" min="0" max="1440" value="0">
+          </div>
+        </div>
+
+        <div class="total-display">
+          <span class="total-label">📊 Total Screen Time</span>
+          <span class="total-value" id="totalTime">0 min</span>
+        </div>
+
+        <button class="btn btn-primary btn-lg" style="width:100%;" id="saveBtn" onclick="saveScreenTime()">
+          Save Today's Data
+        </button>
+
+        <div class="alert alert-success" id="saveSuccess" style="margin-top:16px;"></div>
+        <div class="alert alert-error" id="saveError" style="margin-top:16px;"></div>
+      </div>
+
+      <!-- Quick info cards -->
+      <div class="reminder-grid" style="margin-top:40px;">
+        <div class="reminder-card fade-in">
+          <div class="reminder-icon">🟢</div>
+          <h3>Healthy Range</h3>
+          <p>Students should aim for less than <strong>2 hours</strong> of recreational screen time per day (excluding study).</p>
+        </div>
+        <div class="reminder-card fade-in fade-in-delay-1">
+          <div class="reminder-icon">🟡</div>
+          <h3>Moderate Range</h3>
+          <p><strong>2–4 hours</strong> of total screen time is moderate. Consider replacing some entertainment time with outdoor activities.</p>
+        </div>
+        <div class="reminder-card fade-in fade-in-delay-2">
+          <div class="reminder-icon">🔴</div>
+          <h3>High Usage</h3>
+          <p>Over <strong>4 hours</strong> of screen time can lead to eye strain, poor sleep, and reduced physical activity. Time to cut back!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Set today's date
+    const today = new Date();
+    document.getElementById('todayDate').textContent = today.toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // Calculate total in real-time
+    const inputs = ['socialMedia', 'studyApps', 'youtube', 'gaming', 'other'];
+    inputs.forEach(id => {
+      document.getElementById(id).addEventListener('input', updateTotal);
+    });
+
+    function updateTotal() {
+      let total = 0;
+      inputs.forEach(id => {
+        total += parseInt(document.getElementById(id).value) || 0;
+      });
+      const hours = Math.floor(total / 60);
+      const mins = total % 60;
+      document.getElementById('totalTime').textContent =
+        hours > 0 ? `${hours}h ${mins}m` : `${total} min`;
+    }
+
+    // Load existing data for today
+    async function loadTodayData() {
+      const token = localStorage.getItem('dw_token');
+      if (!token) return;
+
+      try {
+        const res = await fetch('/api/screentime/today', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data) {
+          document.getElementById('socialMedia').value = data.socialMedia || 0;
+          document.getElementById('studyApps').value = data.studyApps || 0;
+          document.getElementById('youtube').value = data.youtube || 0;
+          document.getElementById('gaming').value = data.gaming || 0;
+          document.getElementById('other').value = data.other || 0;
+          updateTotal();
+        }
+      } catch (err) {
+        console.log('Could not load today\'s data');
+      }
+    }
+
+    async function saveScreenTime() {
+      const token = localStorage.getItem('dw_token');
+      if (!token) {
+        window.location.href = '/login';
+        return;
+      }
+
+      const data = {
+        date: new Date().toISOString().split('T')[0],
+        socialMedia: parseInt(document.getElementById('socialMedia').value) || 0,
+        studyApps: parseInt(document.getElementById('studyApps').value) || 0,
+        youtube: parseInt(document.getElementById('youtube').value) || 0,
+        gaming: parseInt(document.getElementById('gaming').value) || 0,
+        other: parseInt(document.getElementById('other').value) || 0
+      };
+
+      try {
+        const res = await fetch('/api/screentime', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+          const el = document.getElementById('saveSuccess');
+          el.textContent = '✅ ' + result.message;
+          el.style.display = 'block';
+          document.getElementById('saveError').style.display = 'none';
+          showToast('Screen time saved successfully!', 'success');
+          setTimeout(() => { el.style.display = 'none'; }, 3000);
+        } else {
+          const el = document.getElementById('saveError');
+          el.textContent = result.message;
+          el.style.display = 'block';
+        }
+      } catch (err) {
+        const el = document.getElementById('saveError');
+        el.textContent = 'Failed to save. Please try again.';
+        el.style.display = 'block';
+      }
+    }
+
+    loadTodayData();
+  </script>
+</body>
+</html>

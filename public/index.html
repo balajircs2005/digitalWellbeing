@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Wellbeing - Help students maintain good health while using digital devices. Track screen time, get health reminders, and improve digital wellness.">
+  <title>Digital Wellbeing | Student Health Support</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon">🌿</div>
+        Digital Wellbeing
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/tracker">Tracker</a></li>
+        <li><a href="/reminders">Reminders</a></li>
+        <li><a href="/exercises">Exercises</a></li>
+        <li><a href="/tips">Tips</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth" id="navAuth">
+        <!-- Populated by JS -->
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1>Your <span class="highlight">Digital Wellbeing</span> Matters</h1>
+      <p>Take control of your screen time, protect your eyes, stay hydrated, and build healthier digital habits. Designed especially for students who want to thrive in a digital world.</p>
+      <div class="hero-actions">
+        <a href="/signup" class="btn btn-primary btn-lg" id="heroGetStarted">Get Started Free</a>
+        <a href="/tracker" class="btn btn-secondary btn-lg">Track Screen Time</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-in fade-in-delay-2">
+      <div class="hero-illustration">
+        <div class="hero-emoji-grid">
+          <div class="hero-emoji-card">👁️<span>Eye Care</span></div>
+          <div class="hero-emoji-card">💧<span>Hydrate</span></div>
+          <div class="hero-emoji-card">🧘<span>Stretch</span></div>
+          <div class="hero-emoji-card">📊<span>Track</span></div>
+          <div class="hero-emoji-card">😴<span>Sleep</span></div>
+          <div class="hero-emoji-card">💡<span>Tips</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Digital Wellbeing -->
+  <section class="section" style="background: white; padding-left: 0; padding-right: 0; max-width: 100%;">
+    <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 24px;">
+      <div class="section-header">
+        <div class="badge">🌟 Why It Matters</div>
+        <h2>What is Digital Wellbeing?</h2>
+        <p>Digital wellbeing means having a healthy and balanced relationship with technology. It's about using devices in ways that support — not harm — your physical and mental health.</p>
+      </div>
+      <div class="features-grid">
+        <div class="card fade-in">
+          <div class="card-icon green">👁️</div>
+          <h3>Protect Your Eyes</h3>
+          <p>Extended screen time can cause digital eye strain, dry eyes, and headaches. Follow the 20-20-20 rule to keep your eyes healthy.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-1">
+          <div class="card-icon purple">🧠</div>
+          <h3>Mental Clarity</h3>
+          <p>Too much screen time can lead to anxiety and poor focus. Taking regular breaks improves concentration and reduces stress.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-2">
+          <div class="card-icon orange">🏃</div>
+          <h3>Stay Active</h3>
+          <p>Sitting for long hours causes neck pain, back pain, and stiffness. Simple stretches can prevent physical strain from prolonged device use.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-3">
+          <div class="card-icon blue">😴</div>
+          <h3>Better Sleep</h3>
+          <p>Blue light from screens disrupts your sleep cycle. Reducing screen time before bed helps you get quality rest for better academic performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Health Tips Carousel -->
+  <section class="section">
+    <div class="section-header">
+      <div class="badge">💡 Daily Tips</div>
+      <h2>Quick Health Tips</h2>
+      <p>Small changes make a big difference. Follow these simple tips every day.</p>
+    </div>
+    <div class="tips-carousel" id="tipsCarousel">
+      <div class="tip-slide active">
+        <div class="tip-emoji">🖥️</div>
+        <h3>Adjust Your Screen Brightness</h3>
+        <p>Match your screen brightness to your surroundings. A screen that's too bright or too dim strains your eyes. Use night mode or blue light filters in the evening to protect your sleep cycle.</p>
+      </div>
+      <div class="tip-slide">
+        <div class="tip-emoji">🪑</div>
+        <h3>Fix Your Posture</h3>
+        <p>Keep your screen at eye level, sit with your back straight, and keep your feet flat on the floor. Good posture prevents neck pain, back pain, and shoulder tension caused by long study sessions.</p>
+      </div>
+      <div class="tip-slide">
+        <div class="tip-emoji">⏰</div>
+        <h3>Take Regular Breaks</h3>
+        <p>Follow the Pomodoro technique: study for 25 minutes, then take a 5 minute break. Every 2 hours, take a longer 15-20 minute break. Your brain works better with rest intervals!</p>
+      </div>
+      <div class="tip-slide">
+        <div class="tip-emoji">🌙</div>
+        <h3>No Screens Before Bed</h3>
+        <p>Put away all screens at least 30 minutes before bedtime. Read a book, practice breathing exercises, or listen to calming music instead. Your sleep quality will dramatically improve.</p>
+      </div>
+      <div class="tip-slide">
+        <div class="tip-emoji">💧</div>
+        <h3>Stay Hydrated</h3>
+        <p>Drink at least 8 glasses of water daily. Keep a water bottle at your desk. Dehydration causes headaches, fatigue, and poor concentration — all of which get worse with screen use.</p>
+      </div>
+      <div class="tips-nav" id="tipsNav"></div>
+    </div>
+  </section>
+
+  <!-- Features Overview -->
+  <section class="section" style="background: white; padding-left: 0; padding-right: 0; max-width: 100%;">
+    <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 24px;">
+      <div class="section-header">
+        <div class="badge">✨ Features</div>
+        <h2>Everything You Need</h2>
+        <p>A complete toolkit to help you maintain digital wellness as a student.</p>
+      </div>
+      <div class="features-grid">
+        <div class="card fade-in">
+          <div class="card-icon green">📊</div>
+          <h3>Screen Time Tracker</h3>
+          <p>Log and analyze your daily screen time across social media, study apps, YouTube, gaming, and more. Visualize your habits with beautiful charts.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-1">
+          <div class="card-icon blue">👁️</div>
+          <h3>Eye Care Reminders</h3>
+          <p>Get timely reminders to follow the 20-20-20 rule. Built-in timer to protect your eyes from digital strain.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-2">
+          <div class="card-icon purple">💧</div>
+          <h3>Water Reminder</h3>
+          <p>Track your water intake and get gentle reminders to stay hydrated throughout the day. Healthy body, healthy mind!</p>
+        </div>
+        <div class="card fade-in fade-in-delay-3">
+          <div class="card-icon orange">🧘</div>
+          <h3>Stretch & Exercise</h3>
+          <p>Simple stretching exercises for your neck, shoulders, wrists, and back. Reduce physical strain from sitting too long.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-4">
+          <div class="card-icon red">😴</div>
+          <h3>Sleep Reminders</h3>
+          <p>Set healthy sleep schedules and get reminded to wind down screen time at night for better rest.</p>
+        </div>
+        <div class="card fade-in fade-in-delay-4">
+          <div class="card-icon green">📈</div>
+          <h3>Health Dashboard</h3>
+          <p>View your digital wellbeing score, daily and weekly screen time charts, and track your progress toward healthier habits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>🌿 Digital Wellbeing</h3>
+        <p>Helping students build healthier relationships with technology. Your wellness is our priority.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/tracker">Screen Time Tracker</a></li>
+          <li><a href="/reminders">Reminders</a></li>
+          <li><a href="/exercises">Exercises</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/tips">Health Tips</a></li>
+          <li><a href="/reminders">Eye Care</a></li>
+          <li><a href="/reminders">Water Reminder</a></li>
+          <li><a href="/reminders">Sleep Guide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Digital Wellbeing. Built for students, with care. 💚</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Tips carousel
+    const slides = document.querySelectorAll('#tipsCarousel .tip-slide');
+    const nav = document.getElementById('tipsNav');
+    let currentSlide = 0;
+
+    // Create nav dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = i === 0 ? 'active' : '';
+      dot.setAttribute('aria-label', `Tip ${i + 1}`);
+      dot.onclick = () => goToSlide(i);
+      nav.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      nav.children[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      nav.children[currentSlide].classList.add('active');
+    }
+
+    // Auto rotate every 5 seconds
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % slides.length);
+    }, 5000);
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

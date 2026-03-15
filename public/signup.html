@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a free Digital Wellbeing account to start tracking your screen time and improving digital health.">
+  <title>Sign Up | Digital Wellbeing</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card fade-in">
+        <div class="auth-header">
+          <div class="brand-icon">🌿</div>
+          <h2>Create Your Account</h2>
+          <p>Start your digital wellness journey today</p>
+        </div>
+        <div class="alert alert-error" id="signupError"></div>
+        <div class="alert alert-success" id="signupSuccess"></div>
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 6 characters" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="signupBtn">Create Account</button>
+        </form>
+        <div class="auth-footer">
+          Already have an account? <a href="/login">Log in</a>
+        </div>
+        <div class="auth-footer" style="margin-top:12px;">
+          <a href="/">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

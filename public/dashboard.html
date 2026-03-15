@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your digital wellbeing dashboard - view screen time charts, weekly trends, and wellness score.">
+  <title>Dashboard | Digital Wellbeing</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon">🌿</div>
+        Digital Wellbeing
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tracker">Tracker</a></li>
+        <li><a href="/reminders">Reminders</a></li>
+        <li><a href="/exercises">Exercises</a></li>
+        <li><a href="/tips">Tips</a></li>
+        <li><a href="/dashboard" class="active">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth" id="navAuth"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="dashboard-page">
+    <div class="dashboard-container">
+      <div class="dashboard-header fade-in">
+        <h1>📊 Health Dashboard</h1>
+        <p id="dashGreeting">Track your digital wellbeing progress</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-row">
+        <div class="stat-card fade-in">
+          <div class="stat-icon" style="background:var(--primary-50); color:var(--primary-600);">📱</div>
+          <div class="stat-value" id="todayTotal">0 min</div>
+          <div class="stat-label">Today's Screen Time</div>
+        </div>
+        <div class="stat-card fade-in fade-in-delay-1">
+          <div class="stat-icon" style="background:var(--accent-50); color:var(--accent-600);">📅</div>
+          <div class="stat-value" id="weeklyAvg">0 min</div>
+          <div class="stat-label">Weekly Average</div>
+        </div>
+        <div class="stat-card fade-in fade-in-delay-2">
+          <div class="stat-icon" style="background:var(--warm-50); color:var(--warm-600);">📚</div>
+          <div class="stat-value" id="studyTime">0 min</div>
+          <div class="stat-label">Study Time Today</div>
+        </div>
+        <div class="stat-card fade-in fade-in-delay-3">
+          <div class="stat-icon" style="background:var(--info-50); color:var(--info-600);">💧</div>
+          <div class="stat-value" id="waterToday">0/8</div>
+          <div class="stat-label">Water Glasses Today</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="chart-grid fade-in">
+        <!-- Weekly Screen Time Chart -->
+        <div class="chart-card">
+          <h3>📈 Weekly Screen Time</h3>
+          <div class="chart-wrapper">
+            <canvas id="weeklyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Wellbeing Score -->
+        <div class="chart-card">
+          <h3>🏆 Wellbeing Score</h3>
+          <div class="score-container">
+            <div class="score-circle">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#20c997" />
+                    <stop offset="100%" style="stop-color:#845ef7" />
+                  </linearGradient>
+                </defs>
+                <circle class="bg-ring" cx="60" cy="60" r="50" />
+                <circle class="score-ring" id="scoreRing" cx="60" cy="60" r="50"
+                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+              </svg>
+              <div class="score-value">
+                <div class="number" id="scoreNumber">--</div>
+                <div class="label">Score</div>
+              </div>
+            </div>
+            <div class="score-info" id="scoreMessage">Loading your wellness score...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Charts Row -->
+      <div class="chart-grid fade-in" style="margin-top:0;">
+        <!-- Today's Breakdown -->
+        <div class="chart-card">
+          <h3>🍩 Today's Breakdown</h3>
+          <div class="chart-wrapper">
+            <canvas id="breakdownChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Comparison -->
+        <div class="chart-card">
+          <h3>📊 Weekly by Category</h3>
+          <div class="chart-wrapper">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Tips Row -->
+      <div class="stats-row" style="margin-top:32px;">
+        <div class="stat-card" style="border-left:4px solid var(--primary-400);">
+          <p style="font-size:0.9rem; color:var(--gray-600);">💡 <strong>Tip:</strong> Students should aim for less than 2 hours of recreational screen time daily.</p>
+        </div>
+        <div class="stat-card" style="border-left:4px solid var(--accent-400);">
+          <p style="font-size:0.9rem; color:var(--gray-600);">📚 <strong>Study ratio:</strong> The more of your screen time is study-related, the higher your wellbeing score!</p>
+        </div>
+        <div class="stat-card" style="border-left:4px solid var(--warm-400);">
+          <p style="font-size:0.9rem; color:var(--gray-600);">📈 <strong>Track daily!</strong> Consistent logging helps you identify patterns and build better habits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Chart colors
+    const colors = {
+      primary: '#20c997',
+      accent: '#845ef7',
+      orange: '#ff922b',
+      blue: '#339af0',
+      red: '#ff6b6b',
+      primaryBg: 'rgba(32, 201, 151, 0.15)',
+      accentBg: 'rgba(132, 94, 247, 0.15)',
+      orangeBg: 'rgba(255, 146, 43, 0.15)',
+      blueBg: 'rgba(51, 154, 240, 0.15)',
+      redBg: 'rgba(255, 107, 107, 0.15)',
+    };
+
+    // Chart.js default config
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#868e96';
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.padding = 16;
+
+    let weeklyChart, breakdownChart, categoryChart;
+
+    async function loadDashboard() {
+      const token = localStorage.getItem('dw_token');
+      const user = JSON.parse(localStorage.getItem('dw_user') || '{}');
+
+      // Greeting
+      if (user.name) {
+        document.getElementById('dashGreeting').textContent = `Welcome back, ${user.name}! Here's your digital wellness overview.`;
+      }
+
+      // Water count
+      const waterCount = localStorage.getItem('dw_water_' + new Date().toISOString().split('T')[0]) || '0';
+      document.getElementById('waterToday').textContent = waterCount + '/8';
+
+      if (!token) {
+        loadDemoData();
+        return;
+      }
+
+      try {
+        // Fetch today's data
+        const todayRes = await fetch('/api/screentime/today', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const todayData = await todayRes.json();
+
+        // Today stats
+        const total = todayData.totalMinutes || 0;
+        const hours = Math.floor(total / 60);
+        const mins = total % 60;
+        document.getElementById('todayTotal').textContent = hours > 0 ? `${hours}h ${mins}m` : `${total} min`;
+        document.getElementById('studyTime').textContent = `${todayData.studyApps || 0} min`;
+
+        // Fetch weekly
+        const weeklyRes = await fetch('/api/screentime/weekly', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const weeklyData = await weeklyRes.json();
+
+        // Weekly avg
+        const totalWeekly = weeklyData.reduce((sum, d) => sum + d.totalMinutes, 0);
+        const activeDays = weeklyData.filter(d => d.totalMinutes > 0).length || 1;
+        const avg = Math.round(totalWeekly / activeDays);
+        const avgH = Math.floor(avg / 60);
+        const avgM = avg % 60;
+        document.getElementById('weeklyAvg').textContent = avgH > 0 ? `${avgH}h ${avgM}m` : `${avg} min`;
+
+        // Fetch score
+        const scoreRes = await fetch('/api/screentime/score', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const scoreData = await scoreRes.json();
+        animateScore(scoreData.score);
+
+        // Render charts
+        renderWeeklyChart(weeklyData);
+        renderBreakdownChart(todayData);
+        renderCategoryChart(weeklyData);
+      } catch (err) {
+        console.error('Dashboard error:', err);
+        loadDemoData();
+      }
+    }
+
+    function loadDemoData() {
+      // Show demo data if not logged in
+      document.getElementById('todayTotal').textContent = '2h 15m';
+      document.getElementById('weeklyAvg').textContent = '1h 48m';
+      document.getElementById('studyTime').textContent = '45 min';
+      animateScore(78);
+
+      const demoWeekly = [
+        { date: 'Mon', totalMinutes: 120, socialMedia: 30, studyApps: 45, youtube: 25, gaming: 10, other: 10 },
+        { date: 'Tue', totalMinutes: 95, socialMedia: 20, studyApps: 40, youtube: 20, gaming: 5, other: 10 },
+        { date: 'Wed', totalMinutes: 150, socialMedia: 40, studyApps: 50, youtube: 30, gaming: 15, other: 15 },
+        { date: 'Thu', totalMinutes: 80, socialMedia: 15, studyApps: 35, youtube: 15, gaming: 5, other: 10 },
+        { date: 'Fri', totalMinutes: 135, socialMedia: 35, studyApps: 45, youtube: 30, gaming: 10, other: 15 },
+        { date: 'Sat', totalMinutes: 180, socialMedia: 50, studyApps: 30, youtube: 50, gaming: 30, other: 20 },
+        { date: 'Sun', totalMinutes: 110, socialMedia: 25, studyApps: 40, youtube: 25, gaming: 10, other: 10 },
+      ];
+
+      const demoToday = { socialMedia: 30, studyApps: 45, youtube: 25, gaming: 10, other: 25, totalMinutes: 135 };
+
+      renderWeeklyChart(demoWeekly);
+      renderBreakdownChart(demoToday);
+      renderCategoryChart(demoWeekly);
+    }
+
+    function renderWeeklyChart(data) {
+      const labels = data.map(d => {
+        if (d.date.length <= 3) return d.date;
+        const date = new Date(d.date);
+        return date.toLocaleDateString('en-US', { weekday: 'short' });
+      });
+
+      const ctx = document.getElementById('weeklyChart').getContext('2d');
+      if (weeklyChart) weeklyChart.destroy();
+
+      weeklyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Screen Time (min)',
+            data: data.map(d => d.totalMinutes),
+            backgroundColor: data.map(d =>
+              d.totalMinutes > 240 ? colors.redBg :
+              d.totalMinutes > 120 ? colors.orangeBg : colors.primaryBg
+            ),
+            borderColor: data.map(d =>
+              d.totalMinutes > 240 ? colors.red :
+              d.totalMinutes > 120 ? colors.orange : colors.primary
+            ),
+            borderWidth: 2,
+            borderRadius: 8,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#212529',
+              titleFont: { size: 13 },
+              bodyFont: { size: 12 },
+              cornerRadius: 8,
+              padding: 12,
+              callbacks: {
+                label: ctx => {
+                  const mins = ctx.raw;
+                  const h = Math.floor(mins / 60);
+                  const m = mins % 60;
+                  return h > 0 ? ` ${h}h ${m}m` : ` ${mins} min`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(0,0,0,0.04)' },
+              ticks: {
+                callback: v => {
+                  const h = Math.floor(v / 60);
+                  return h > 0 ? `${h}h` : `${v}m`;
+                }
+              }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderBreakdownChart(data) {
+      const ctx = document.getElementById('breakdownChart').getContext('2d');
+      if (breakdownChart) breakdownChart.destroy();
+
+      const values = [
+        data.socialMedia || 0,
+        data.studyApps || 0,
+        data.youtube || 0,
+        data.gaming || 0,
+        data.other || 0
+      ];
+
+      const hasData = values.some(v => v > 0);
+
+      breakdownChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Social Media', 'Study Apps', 'YouTube', 'Gaming', 'Other'],
+          datasets: [{
+            data: hasData ? values : [1],
+            backgroundColor: hasData
+              ? [colors.accent, colors.primary, colors.orange, colors.red, colors.blue]
+              : ['#e9ecef'],
+            borderWidth: 0,
+            hoverOffset: 8,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, padding: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#212529',
+              cornerRadius: 8,
+              padding: 12,
+              callbacks: {
+                label: ctx => ` ${ctx.label}: ${ctx.raw} min`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCategoryChart(data) {
+      const ctx = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChart) categoryChart.destroy();
+
+      const labels = data.map(d => {
+        if (d.date.length <= 3) return d.date;
+        const date = new Date(d.date);
+        return date.toLocaleDateString('en-US', { weekday: 'short' });
+      });
+
+      categoryChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Social Media',
+              data: data.map(d => d.socialMedia || 0),
+              borderColor: colors.accent,
+              backgroundColor: colors.accentBg,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 4,
+              pointBackgroundColor: colors.accent,
+            },
+            {
+              label: 'Study',
+              data: data.map(d => d.studyApps || 0),
+              borderColor: colors.primary,
+              backgroundColor: colors.primaryBg,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 4,
+              pointBackgroundColor: colors.primary,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, padding: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#212529',
+              cornerRadius: 8,
+              padding: 12,
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(0,0,0,0.04)' },
+              ticks: { callback: v => `${v}m` }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function animateScore(score) {
+      const ring = document.getElementById('scoreRing');
+      const number = document.getElementById('scoreNumber');
+      const message = document.getElementById('scoreMessage');
+      const circumference = 2 * Math.PI * 50; // r=50
+
+      // Animate
+      const offset = circumference - (score / 100) * circumference;
+      ring.style.strokeDashoffset = offset;
+
+      // Animate number
+      let current = 0;
+      const step = Math.ceil(score / 30);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= score) {
+          current = score;
+          clearInterval(interval);
+        }
+        number.textContent = current;
+      }, 30);
+
+      // Message
+      if (score >= 80) {
+        message.textContent = '🎉 Excellent! You have great digital habits!';
+      } else if (score >= 60) {
+        message.textContent = '👍 Good! Keep working on reducing screen time.';
+      } else if (score >= 40) {
+        message.textContent = '⚠️ Fair. Try to reduce non-study screen time.';
+      } else {
+        message.textContent = '🔴 Needs improvement. Consider more breaks & less scrolling.';
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
